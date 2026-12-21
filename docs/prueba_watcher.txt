@@ -1,0 +1,1 @@
+Un RAG permite recuperar información relevante de una colección de documentos.
