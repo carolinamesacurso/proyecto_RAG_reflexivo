@@ -4,9 +4,21 @@ from pathlib import Path
 from dotenv import load_dotenv
 from google.adk.models import Gemini
 from google.adk.events import Event
+from google.genai.types import HttpRetryOptions
+
 # --------------------------------------------------
 # 1. Modelo de lenguaje (celda 5 del profesor)
 # --------------------------------------------------
+
+#reeintentos test
+# Configuración de reintentos ante errores temporales de Gemini.
+opciones_reintento = HttpRetryOptions(
+    attempts=5,          # 5 intentos en total
+    initial_delay=2.0,   # Primera espera: 2 segundos
+    max_delay=30.0,      # Espera máxima: 30 segundos
+    exp_base=2.0,        # Espera exponencial
+    jitter=1.0           # Variación aleatoria en la espera
+)
 
 load_dotenv()
 os.environ.setdefault("GOOGLE_GENAI_USE_ENTERPRISE", "FALSE")
@@ -14,10 +26,12 @@ os.environ.setdefault("GOOGLE_GENAI_USE_ENTERPRISE", "FALSE")
 BASE_URL = os.getenv("GEMINI_BASE_URL")
 
 # Modelo de los jueces: evaluador y verificador.
-modelo = Gemini(model="gemini-3.5-flash", base_url=BASE_URL)
+# modelo = Gemini(model="gemini-3.5-flash", base_url=BASE_URL)
+modelo = Gemini(model="gemini-3.5-flash", base_url=BASE_URL, http_retry_options=opciones_reintento)
 
 # Adaptación del enunciado: modelo ligero para generador y reescritor.
-modelo_ligero = Gemini(model="gemini-3.5-flash-lite", base_url=BASE_URL)
+# modelo_ligero = Gemini(model="gemini-3.5-flash-lite", base_url=BASE_URL)
+modelo_ligero = Gemini(model="gemini-3.5-flash-lite", base_url=BASE_URL, http_retry_options=opciones_reintento)
 
 
 # --------------------------------------------------
