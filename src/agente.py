@@ -27,11 +27,12 @@ BASE_URL = os.getenv("GEMINI_BASE_URL")
 
 # Modelo de los jueces: evaluador y verificador.
 # modelo = Gemini(model="gemini-3.5-flash", base_url=BASE_URL)
-modelo = Gemini(model="gemini-3.5-flash", base_url=BASE_URL, http_retry_options=opciones_reintento)
+# modelo = Gemini(model="gemini-3.5-flash", base_url=BASE_URL, http_retry_options=opciones_reintento)
+modelo = Gemini(model="gemini-3.5-flash", base_url=BASE_URL, retry_options=opciones_reintento)
 
 # Adaptación del enunciado: modelo ligero para generador y reescritor.
 # modelo_ligero = Gemini(model="gemini-3.5-flash-lite", base_url=BASE_URL)
-modelo_ligero = Gemini(model="gemini-3.5-flash-lite", base_url=BASE_URL, http_retry_options=opciones_reintento)
+modelo_ligero = Gemini(model="gemini-3.5-flash-lite", base_url=BASE_URL, retry_options=opciones_reintento)
 
 
 # --------------------------------------------------
